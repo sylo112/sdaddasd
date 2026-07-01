@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 90% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 92%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 55%;
+    --accent: 0 85% 52%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 90% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 14%;
+    --input: 0 0% 10%;
+    --ring: 0 90% 58%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    background-image: radial-gradient(ellipse at 50% 0%, hsl(0 90% 58% / 0.06) 0%, transparent 60%);
+    background-attachment: fixed;
+  }
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(0 0% 16%); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(0 90% 58% / 0.3); }
+
+@layer utilities {
+  .glass {
+    @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.05];
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  .glass-hover {
+    @apply hover:bg-white/[0.05] hover:border-white/[0.08] transition-all duration-300;
+  }
+  .glass-card {
+    @apply bg-white/[0.02] backdrop-blur-xl border border-white/[0.04] rounded-2xl;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+  }
+  .glass-card-hover {
+    @apply transition-all duration-300 hover:bg-white/[0.03] hover:border-red-500/20 hover:shadow-[0_8px_32px_rgba(239,68,68,0.08)];
+  }
+}
+
+.gradient-text {
+  @apply bg-gradient-to-r from-red-400 via-red-500 to-rose-400 bg-clip-text text-transparent;
+}
+
+.card-hover {
+  @apply transition-all duration-300 border-white/[0.03];
+}
+.card-hover:hover {
+  @apply border-red-500/20 shadow-[0_8px_32px_rgba(239,68,68,0.06)];
+}
+
+.shimmer {
+  background: linear-gradient(90deg, hsl(0 0% 10%) 0%, hsl(0 90% 58% / 0.06) 50%, hsl(0 0% 10%) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
